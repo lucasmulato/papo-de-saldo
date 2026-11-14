@@ -49,3 +49,5 @@ export function ChatInput({ disabled, onSend }: Props) {
     </form>
   );
 }
+
+export default ChatInput;

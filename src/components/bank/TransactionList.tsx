@@ -74,3 +74,5 @@ export function TransactionList({ transactions }: { transactions: TransactionIte
     </ul>
   );
 }
+
+export default TransactionList;

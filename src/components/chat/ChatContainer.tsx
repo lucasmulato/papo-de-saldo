@@ -5,7 +5,7 @@ import { ShieldCheck } from "lucide-react";
 import { bankChat, getBalanceSnapshot } from "@/lib/bank-chat.functions";
 import type { BalanceSnapshot, BankChatResult, Industry } from "@/lib/bank/types";
 import { BASE_SUGGESTIONS, INDUSTRIES } from "@/lib/prompts";
-import { BalanceCard } from "./BalanceCard";
+import { BalanceCard } from "@/components/bank/BalanceCard";
 import { ChatInput } from "./ChatInput";
 import { ChatMessage, TypingBubble, type UiMessage } from "./ChatMessage";
 import { IndustrySwitcher } from "./IndustrySwitcher";
@@ -23,7 +23,10 @@ function greeting(industry: Industry): UiMessage {
   return {
     id: `hello-${industry}`,
     role: "assistant",
-    content: `Oi! Eu sou ${p.assistantName}. Consulto suas contas na Pluggy e na Plaid em tempo real para responder sobre saldo, gastos e transações. Como posso ajudar?`,
+    content:
+      industry === "banco"
+        ? "Olá! Sou seu assistente bancário. Quer ver saldo ou últimas transações?"
+        : `Olá! Sou ${p.assistantName}, ${p.tagline.toLowerCase()}. Quer ver saldo ou últimas transações?`,
     time: "",
   };
 }
@@ -149,3 +152,5 @@ export function ChatContainer() {
     </div>
   );
 }
+
+export default ChatContainer;

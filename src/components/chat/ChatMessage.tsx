@@ -2,7 +2,7 @@ import { Fragment, type ReactNode } from "react";
 import { CheckCheck } from "lucide-react";
 import type { TransactionItem } from "@/lib/bank/types";
 import { cn } from "@/lib/utils";
-import { TransactionList } from "./TransactionList";
+import { TransactionList } from "@/components/bank/TransactionList";
 
 export interface UiMessage {
   id: string;
@@ -94,3 +94,5 @@ export function TypingBubble() {
     </div>
   );
 }
+
+export default ChatMessage;

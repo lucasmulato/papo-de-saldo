@@ -21,3 +21,5 @@ export function SuggestionChips({ suggestions, disabled, onPick }: Props) {
     </div>
   );
 }
+
+export default SuggestionChips;

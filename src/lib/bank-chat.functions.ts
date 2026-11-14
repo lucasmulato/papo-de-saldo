@@ -28,6 +28,18 @@ const mcpInput = z.object({
 export const bankMcp = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => mcpInput.parse(data))
   .handler(async ({ data }) => {
+    // Atalho compatível com callMCP('bank-chat', { query }): conversa completa (dados + IA).
+    if (data.tool === "bank-chat") {
+      const query = typeof data.params?.["query"] === "string" ? (data.params["query"] as string).slice(0, 4000) : "";
+      if (!query) return { ok: false as const, error: "Informe params.query." };
+      const { runBankChat } = await import("./bank/chat.server");
+      const chat = await runBankChat([{ role: "user", content: query }], "banco");
+      return {
+        ok: true as const,
+        tool: data.tool,
+        result: { answer: chat.reply, rawData: JSON.parse(JSON.stringify({ snapshot: chat.snapshot, transactions: chat.transactions })) },
+      };
+    }
     const { isBankToolName, callBankTool } = await import("./mcp-tools/bank-tools.server");
     if (!isBankToolName(data.tool)) {
       return { ok: false as const, error: `Ferramenta MCP desconhecida: ${data.tool}` };

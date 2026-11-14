@@ -7,7 +7,8 @@ export type McpToolName =
   | "pluggy.getTransactions"
   | "plaid.getTransactions"
   | "supabase.getAccounts"
-  | "bank.getSpendingSummary";
+  | "bank.getSpendingSummary"
+  | "bank-chat";
 
 export async function callMCP(tool: McpToolName, params: Record<string, unknown> = {}) {
   const res = await bankMcp({ data: { tool, params } });

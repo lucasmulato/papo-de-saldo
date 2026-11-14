@@ -131,3 +131,5 @@ export function BalanceCard({ snapshot, loading, onRefresh }: Props) {
     </section>
   );
 }
+
+export default BalanceCard;

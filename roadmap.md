@@ -8,6 +8,7 @@
 - [ ] Incluir `.codex/mcp.json` (config MCP do usuário) e `src/lib/prompts.ts`
 - [ ] Usar BANK_SYSTEM_PROMPT do usuário e ferramentas MCP pluggy.getBalance, plaid.getTransactions, supabase.getAccounts
 - [ ] `src/lib/mcp.ts` (callMCP), `src/lib/pluggy.ts`, `src/lib/plaid.ts` apontando para a função bank-chat
-- [ ] Contrato da bank-chat enviada ({ tool, params } → pluggy.* / plaid.*) espelhado no servidor do app
+- [x] Contrato da bank-chat enviada ({ tool, params } → pluggy.* / plaid.*) espelhado no servidor do app
+- [x] ChatContainer do usuário incorporado (saudação, BalanceCard em components/bank, callMCP('bank-chat'))
 - [ ] Credenciais Pluggy/Plaid (aguardando usuário)
 - [ ] Testes de formatação R$ e categorias
