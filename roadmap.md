@@ -6,5 +6,7 @@
 - [ ] Interface: ChatContainer, ChatMessage, ChatInput, SuggestionChips, BalanceCard, TransactionList
 - [ ] Adaptação por indústria (banco, varejo, turismo)
 - [ ] Incluir `.codex/mcp.json` (config MCP do usuário) e `src/lib/prompts.ts`
+- [ ] Usar BANK_SYSTEM_PROMPT do usuário e ferramentas MCP pluggy.getBalance, plaid.getTransactions, supabase.getAccounts
+- [ ] `src/lib/mcp.ts` (callMCP), `src/lib/pluggy.ts`, `src/lib/plaid.ts` apontando para a função bank-chat
 - [ ] Credenciais Pluggy/Plaid (aguardando usuário)
 - [ ] Testes de formatação R$ e categorias
