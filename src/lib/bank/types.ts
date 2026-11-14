@@ -8,7 +8,7 @@ export interface ProviderReport {
   provider: ProviderId;
   institution: string;
   status: ProviderStatus;
-  message?: string;
+  message?: string | undefined;
   fetchedAt: string;
 }
 
@@ -59,5 +59,8 @@ export interface BankChatResult {
   snapshot: BalanceSnapshot | null;
   transactions: TransactionItem[];
   toolsUsed: string[];
-  error?: string;
+  error?: string | undefined;
 }
+
+/** Valor JSON serializável (para respostas das ferramentas MCP). */
+export type Json = string | number | boolean | null | Json[] | { [key: string]: Json };

@@ -4,6 +4,7 @@
 // - getBalanceSnapshot: saldo atual para o BalanceCard.
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import type { Json } from "./bank/types";
 
 const chatInput = z.object({
   industry: z.enum(["banco", "varejo", "turismo"]),
@@ -37,7 +38,7 @@ export const bankMcp = createServerFn({ method: "POST" })
       return {
         ok: true as const,
         tool: data.tool,
-        result: { answer: chat.reply, rawData: JSON.parse(JSON.stringify({ snapshot: chat.snapshot, transactions: chat.transactions })) },
+        result: { answer: chat.reply, rawData: JSON.parse(JSON.stringify({ snapshot: chat.snapshot, transactions: chat.transactions })) as Json } as Json,
       };
     }
     const { isBankToolName, callBankTool } = await import("./mcp-tools/bank-tools.server");
@@ -51,7 +52,7 @@ export const bankMcp = createServerFn({ method: "POST" })
       liveProviders,
       collector: { transactions: [], toolsUsed: [] },
     });
-    return { ok: true as const, tool: data.tool, result: JSON.parse(JSON.stringify(result)) as Record<string, unknown> };
+    return { ok: true as const, tool: data.tool, result: JSON.parse(JSON.stringify(result)) as Json };
   });
 
 export const getBalanceSnapshot = createServerFn({ method: "POST" }).handler(async () => {
