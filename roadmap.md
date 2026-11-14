@@ -1,0 +1,10 @@
+# Roadmap — Banco Conversacional MCP
+
+- [x] Lovable Cloud + tabelas accounts, balances, transactions
+- [ ] Integração Pluggy (sandbox Pluggy Bank) e Plaid (sandbox)
+- [ ] Ferramentas no formato MCP + função de chat `bankChat` (equivalente à `bank-chat`)
+- [ ] Interface: ChatContainer, ChatMessage, ChatInput, SuggestionChips, BalanceCard, TransactionList
+- [ ] Adaptação por indústria (banco, varejo, turismo)
+- [ ] Incluir `.codex/mcp.json` (config MCP do usuário) e `src/lib/prompts.ts`
+- [ ] Credenciais Pluggy/Plaid (aguardando usuário)
+- [ ] Testes de formatação R$ e categorias

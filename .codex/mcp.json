@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "pluggy-docs": {
+      "command": "npx",
+      "args": ["-y", "@pluggy/mcp-docs-server"],
+      "env": { "PLUGGY_CLIENT_ID": "${PLUGGY_CLIENT_ID}" }
+    },
+    "plaid-sandbox": {
+      "command": "npx",
+      "args": ["-y", "@plaid/mcp-server"],
+      "env": {
+        "PLAID_CLIENT_ID": "${PLAID_CLIENT_ID}",
+        "PLAID_SECRET": "${PLAID_SECRET}",
+        "PLAID_ENV": "sandbox"
+      }
+    },
+    "supabase-ficticio": {
+      "command": "npx",
+      "args": ["-y", "@supabase/mcp-server"],
+      "env": { "SUPABASE_URL": "${SUPABASE_URL}" }
+    }
+  }
+}
