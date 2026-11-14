@@ -35,7 +35,7 @@ export function ChatInput({ disabled, onSend }: Props) {
         value={value}
         onChange={(e) => setValue(e.target.value)}
         onKeyDown={onKeyDown}
-        placeholder="Pergunte sobre saldo, gastos, transações…"
+        placeholder="Escreva sua mensagem…"
         className="max-h-32 min-h-11 flex-1 resize-none rounded-3xl border bg-card px-4 py-2.5 text-[15px] shadow-bubble outline-none transition placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/30"
       />
       <button
