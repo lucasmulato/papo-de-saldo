@@ -14,7 +14,169 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      accounts: {
+        Row: {
+          created_at: string
+          currency: string
+          external_id: string
+          id: string
+          institution: string
+          mask: string | null
+          name: string
+          provider: string
+          subtype: string | null
+          type: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          currency?: string
+          external_id: string
+          id?: string
+          institution: string
+          mask?: string | null
+          name: string
+          provider: string
+          subtype?: string | null
+          type?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          currency?: string
+          external_id?: string
+          id?: string
+          institution?: string
+          mask?: string | null
+          name?: string
+          provider?: string
+          subtype?: string | null
+          type?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      balances: {
+        Row: {
+          account_id: string
+          available: number | null
+          credit_limit: number | null
+          currency: string
+          current: number
+          fetched_at: string
+          id: string
+        }
+        Insert: {
+          account_id: string
+          available?: number | null
+          credit_limit?: number | null
+          currency: string
+          current: number
+          fetched_at?: string
+          id?: string
+        }
+        Update: {
+          account_id?: string
+          available?: number | null
+          credit_limit?: number | null
+          currency?: string
+          current?: number
+          fetched_at?: string
+          id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "balances_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      provider_connections: {
+        Row: {
+          access_token: string | null
+          created_at: string
+          external_item_id: string | null
+          provider: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          access_token?: string | null
+          created_at?: string
+          external_item_id?: string | null
+          provider: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          access_token?: string | null
+          created_at?: string
+          external_item_id?: string | null
+          provider?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      transactions: {
+        Row: {
+          account_id: string
+          amount: number
+          category: string
+          created_at: string
+          currency: string
+          date: string
+          description: string
+          external_id: string
+          id: string
+          merchant: string | null
+          provider: string
+          provider_category: string | null
+          updated_at: string
+        }
+        Insert: {
+          account_id: string
+          amount: number
+          category?: string
+          created_at?: string
+          currency: string
+          date: string
+          description: string
+          external_id: string
+          id?: string
+          merchant?: string | null
+          provider: string
+          provider_category?: string | null
+          updated_at?: string
+        }
+        Update: {
+          account_id?: string
+          amount?: number
+          category?: string
+          created_at?: string
+          currency?: string
+          date?: string
+          description?: string
+          external_id?: string
+          id?: string
+          merchant?: string | null
+          provider?: string
+          provider_category?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "transactions_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
