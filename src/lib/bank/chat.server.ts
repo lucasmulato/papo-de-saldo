@@ -1,6 +1,6 @@
 import { APICallError, isStepCount, streamText, type ModelMessage } from "ai";
 import { createGatewayProvider, CHAT_MODEL } from "@/lib/ai/gateway.server";
-import { createBankTools, type ToolCollector } from "@/lib/mcp/bank-tools.server";
+import { toModelTools, type ToolCollector } from "@/lib/mcp/bank-tools.server";
 import { buildSystemPrompt } from "@/lib/prompts";
 import { syncProviders } from "./sync.server";
 import type { BankChatResult, ChatTurn, Industry } from "./types";
@@ -20,7 +20,7 @@ export async function runBankChat(messages: ChatTurn[], industry: Industry): Pro
   if (liveProviders.length === 0) {
     const reasons = snapshot.providers.map((p) => `• ${p.institution}: ${p.message ?? p.status}`).join("\n");
     return {
-      reply: `Não consegui consultar seus dados agora, então prefiro não arriscar nenhum número.\n\n${reasons}`,
+      reply: `Não consegui buscar no momento. Prefiro não arriscar nenhum número.\n\n${reasons}`,
       snapshot,
       transactions: [],
       toolsUsed: [],
@@ -43,7 +43,7 @@ export async function runBankChat(messages: ChatTurn[], industry: Industry): Pro
       model: provider.responses(CHAT_MODEL),
       instructions: buildSystemPrompt(industry, new Date().toISOString().slice(0, 10), snapshot.providers.filter((p) => p.status === "ok").map((p) => p.institution)),
       messages: history,
-      tools: createBankTools({ snapshot, liveProviders, collector }),
+      tools: toModelTools({ snapshot, liveProviders, collector }),
       stopWhen: isStepCount(50),
       providerOptions: {
         openai: {
