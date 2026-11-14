@@ -1,6 +1,6 @@
 import { APICallError, isStepCount, streamText, type ModelMessage } from "ai";
 import { createGatewayProvider, CHAT_MODEL } from "@/lib/ai/gateway.server";
-import { toModelTools, type ToolCollector } from "@/lib/mcp/bank-tools.server";
+import { toModelTools, type ToolCollector } from "@/lib/mcp-tools/bank-tools.server";
 import { buildSystemPrompt } from "@/lib/prompts";
 import { syncProviders } from "./sync.server";
 import type { BankChatResult, ChatTurn, Industry } from "./types";

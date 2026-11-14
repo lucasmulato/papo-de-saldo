@@ -1,4 +1,7 @@
-// Equivalente à função "bank-chat": recebe a conversa, busca dados na Pluggy/Plaid e responde.
+// Equivalente à Edge Function "bank-chat" (neste projeto, funções de servidor do próprio app):
+// - bankChat: recebe a conversa, busca dados na Pluggy/Plaid e só então gera a resposta.
+// - bankMcp: chamada direta a uma ferramenta MCP ({ tool, params }).
+// - getBalanceSnapshot: saldo atual para o BalanceCard.
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
@@ -15,6 +18,28 @@ export const bankChat = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { runBankChat } = await import("./bank/chat.server");
     return runBankChat(data.messages, data.industry);
+  });
+
+const mcpInput = z.object({
+  tool: z.string().min(1).max(64),
+  params: z.record(z.unknown()).nullable().optional(),
+});
+
+export const bankMcp = createServerFn({ method: "POST" })
+  .inputValidator((data: unknown) => mcpInput.parse(data))
+  .handler(async ({ data }) => {
+    const { isBankToolName, callBankTool } = await import("./mcp-tools/bank-tools.server");
+    if (!isBankToolName(data.tool)) {
+      return { ok: false as const, error: `Ferramenta MCP desconhecida: ${data.tool}` };
+    }
+    const { syncProviders } = await import("./bank/sync.server");
+    const { snapshot, liveProviders } = await syncProviders();
+    const result = await callBankTool(data.tool, data.params ?? {}, {
+      snapshot,
+      liveProviders,
+      collector: { transactions: [], toolsUsed: [] },
+    });
+    return { ok: true as const, tool: data.tool, result: JSON.parse(JSON.stringify(result)) as Record<string, unknown> };
   });
 
 export const getBalanceSnapshot = createServerFn({ method: "POST" }).handler(async () => {
